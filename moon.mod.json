@@ -1,0 +1,10 @@
+{
+  "name": "CAIMEOX/alg-pattern",
+  "version": "0.1.0",
+  "readme": "README.md",
+  "repository": "https://github.com/CAIMEOX/pattern-algebra",
+  "license": "Apache-2.0",
+  "keywords": ["pattern-matching", "algebra"],
+  "description": "The algebra of patterns",
+  "source": "src"
+}
