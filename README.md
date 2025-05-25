@@ -10,7 +10,7 @@ Pattern matching is a popular feature in functional, imperative, and object-orie
 This project, following the paper's direction, investigates a principled way to make order-independent pattern matching more practical by:
 
 1. Introducing a **boolean algebra of patterns**, which allows for the direct expression of pattern complements (negation), conjunction (and-patterns), and disjunction (or-patterns).
-2. (Potentially, if implemented) Exploring the concept of **default clauses** to capture fallthrough cases concisely without sacrificing order-independence.
+2. Exploring the concept of **default clauses** to capture fallthrough cases concisely without sacrificing order-independence.
 
 The goal is to enable more expressive patterns and simplify reasoning about pattern matching, especially in evolving codebases.
 
