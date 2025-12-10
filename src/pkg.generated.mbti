@@ -6,7 +6,7 @@ import(
 )
 
 // Values
-pub fn[T : Eq + Hash] cartesian(Array[Iter[T]]) -> Iter[Iter[T]]
+pub fn[T] cartesian(Array[Iter[T]]) -> Iter[Iter[T]]
 
 pub fn head_arr(Array[NDNF_K]) -> @set.Set[CtorName]
 

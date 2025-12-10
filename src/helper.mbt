@@ -1,11 +1,11 @@
 ///|
-pub fn[T : Eq + Hash] cartesian(arr : Array[Iter[T]]) -> Iter[Iter[T]] {
+pub fn[T] cartesian(arr : Array[Iter[T]]) -> Iter[Iter[T]] {
   fn go(i : Int) {
     match i {
       0 => Iter::singleton(Iter::empty())
       i =>
         arr[i - 1].flat_map(fn(x) {
-          go(i - 1).map(fn(iter) { Iter::append(iter, x) })
+          go(i - 1).map(fn(iter) { iter + Iter::singleton(x) })
         })
     }
   }

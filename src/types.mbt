@@ -1,8 +1,11 @@
 ///|
+using @immut/hashmap {type HashMap}
+
+///|
 pub struct Var(String) derive(Eq, Hash, Compare)
 
 ///|
-struct Subst(@immut/hashmap.T[Var, Value]) derive(Eq)
+struct Subst(HashMap[Var, Value]) derive(Eq)
 
 ///|
 pub struct CtorName {

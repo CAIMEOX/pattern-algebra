@@ -1,5 +1,5 @@
 ///|
-using @immut/hashmap {singleton, new as empty}
+using @immut/hashmap {singleton, new}
 
 ///|
 pub fn Pattern::fv_even(self : Pattern) -> Set[Var] {
@@ -44,14 +44,14 @@ pub fn Pattern::fv_odd(self : Pattern) -> Set[Var] {
 pub fn Pattern::matches(self : Pattern, v : Value) -> Subst raise Match {
   match self {
     PVar(x) => (singleton(x, v) : Subst)
-    PTop => empty()
+    PTop => new()
     PNot(p) => p.not_matches(v)
     PAnd(p1, p2) => p1.matches(v).0.union(p2.matches(v).0)
     POr(p1, p2) => p1.matches(v) catch { Match => p2.matches(v) }
     PCtor(name, ps) => {
       guard v is VApp(name2, vs) && name == name2 else { raise Match }
       let pvs = ps.zip(vs)
-      let mut acc = empty()
+      let mut acc = new()
       let mut n = pvs.length()
       while n > 0 {
         let (p, v) = pvs[n - 1]
@@ -67,10 +67,10 @@ pub fn Pattern::matches(self : Pattern, v : Value) -> Subst raise Match {
 ///|
 pub fn Pattern::not_matches(self : Pattern, v : Value) -> Subst raise Match {
   match self {
-    PBottom => empty()
+    PBottom => new()
     PNot(p) => p.matches(v)
     PCtor(name, ps) => {
-      guard v is VApp(name2, vs) && name == name2 else { empty() }
+      guard v is VApp(name2, vs) && name == name2 else { new() }
       let pvs = ps
         .zip(vs)
         .map(fn(pv) { Ok(pv.0.not_matches(pv.1)) catch { Match => Err(Match) } })
@@ -149,7 +149,7 @@ pub fn Pattern::det(self : Pattern) -> Bool {
 }
 
 ///|
-pub fn Pattern::overlap(self : Pattern, _other : Pattern) -> Bool {
+pub fn Pattern::overlap(_self : Pattern, _other : Pattern) -> Bool {
   abort("overlap: not implemented")
 }
 
