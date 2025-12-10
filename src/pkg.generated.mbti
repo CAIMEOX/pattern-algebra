@@ -1,0 +1,76 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "CAIMEOX/alg-pattern"
+
+import(
+  "moonbitlang/core/set"
+)
+
+// Values
+pub fn[T : Eq + Hash] cartesian(Array[Iter[T]]) -> Iter[Iter[T]]
+
+pub fn head_arr(Array[NDNF_K]) -> @set.Set[CtorName]
+
+pub fn norm_set(@set.Set[Pattern]) -> Array[NDNF_K]
+
+// Errors
+pub suberror Match
+
+pub suberror Step
+
+// Types and methods
+type Clause
+pub impl Eq for Clause
+
+pub struct CtorName {
+  name : String
+  arity : Int
+}
+pub impl Eq for CtorName
+pub impl Hash for CtorName
+
+type Expression
+pub fn Expression::apply_subst(Self, Subst) -> Self
+pub fn Expression::step(Self) -> Result[Self, Value] raise
+pub fn Expression::steps(Self) -> Value raise
+pub impl Eq for Expression
+
+type NDNF_K
+pub fn NDNF_K::combine(Self, Self) -> Self
+pub fn NDNF_K::head(Self) -> @set.Set[CtorName]
+pub impl Eq for NDNF_K
+
+type Pattern
+pub fn Pattern::det(Self) -> Bool
+pub fn Pattern::dnf(Self) -> @set.Set[Self]
+pub fn Pattern::fv_even(Self) -> @set.Set[Var]
+pub fn Pattern::fv_odd(Self) -> @set.Set[Var]
+pub fn Pattern::linN(Self) -> Bool
+pub fn Pattern::linP(Self) -> Bool
+pub fn Pattern::matches(Self, Value) -> Subst raise Match
+pub fn Pattern::nnfN(Self) -> Self
+pub fn Pattern::nnfP(Self) -> Self
+pub fn Pattern::norm(Self) -> NDNF_K
+pub fn Pattern::not_matches(Self, Value) -> Subst raise Match
+pub fn Pattern::op_get(Self, Expression) -> Clause
+pub fn Pattern::overlap(Self, Self) -> Bool
+pub impl Eq for Pattern
+pub impl Hash for Pattern
+
+type Subst
+pub impl Eq for Subst
+
+type Value
+pub impl Eq for Value
+pub impl Show for Value
+
+pub struct Var(String)
+#deprecated
+pub fn Var::inner(Self) -> String
+pub impl Compare for Var
+pub impl Eq for Var
+pub impl Hash for Var
+
+// Type aliases
+
+// Traits
+

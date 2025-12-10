@@ -1,12 +1,16 @@
 ///|
 pub fn[T : Eq + Hash] cartesian(arr : Array[Iter[T]]) -> Iter[Iter[T]] {
-  let l = arr.length()
-  fn go {
-    0 => Iter::singleton(Iter::empty())
-    i => arr[i - 1].flat_map(fn { x => go(i - 1).map(Iter::append(_, x)) })
+  fn go(i : Int) {
+    match i {
+      0 => Iter::singleton(Iter::empty())
+      i =>
+        arr[i - 1].flat_map(fn(x) {
+          go(i - 1).map(fn(iter) { Iter::append(iter, x) })
+        })
+    }
   }
 
-  go(l)
+  go(arr.length())
 }
 
 ///|

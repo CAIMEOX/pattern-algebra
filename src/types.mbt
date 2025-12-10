@@ -1,8 +1,8 @@
 ///|
-pub type Var String derive(Eq, Hash, Compare)
+pub struct Var(String) derive(Eq, Hash, Compare)
 
 ///|
-type Subst @immut/hashmap.T[Var, Value] derive(Eq)
+struct Subst(@immut/hashmap.T[Var, Value]) derive(Eq)
 
 ///|
 pub struct CtorName {
@@ -51,7 +51,7 @@ enum Expression {
 } derive(Eq)
 
 ///|
-pub type! Match
+pub suberror Match
 
 ///|
-pub type! Step
+pub suberror Step
